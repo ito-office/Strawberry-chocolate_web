@@ -1,0 +1,194 @@
+/* --- Variables --- */
+:root {
+    --main-color: #680E2C;      /* ボルドー */
+    --accent-color: #CD8E92;    /* ピンク */
+    --sub-color: #2B0000;       /* ダークブラウン */
+    --gold: #C9A063;
+    --emerald-bg: #14362E;     /* 深い緑 */
+    --white: #ffffff;
+    --footer-bg: #1a0000;
+    --contact-form-bg: rgba(247, 200, 204, 0.1); /* フォーム用超薄ピンク（透明感重視） */
+}
+
+/* --- Reset & Base --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background-color: var(--emerald-bg);
+    color: var(--white);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* --- Typography --- */
+h1, h2, h3, .en, .logo, .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+}
+.gold-text { color: var(--gold); }
+.section-title { font-size: 2.2rem; margin-bottom: 50px; }
+.section-title .en { display: block; font-size: 0.9rem; color: var(--gold); margin-bottom: 12px; font-style: italic; }
+
+/* --- Layout --- */
+section {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+.container { width: 90%; max-width: 1000px; padding: 100px 20px; z-index: 5; margin: 0 auto; }
+
+/* --- Header --- */
+header {
+    position: fixed;
+    top: 0; width: 100%; padding: 25px; z-index: 100; text-align: center;
+}
+header .logo {
+    font-size: 1.2rem; color: var(--gold); border-bottom: 1px solid var(--gold);
+    display: inline-block; padding-bottom: 5px;
+}
+
+/* --- 1. Hero --- */
+.sec-hero {
+    background-image: url('../imags/Gemini_Generated_Image_main_png.png'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+.hero-content { position: relative; z-index: 5; }
+.en-sub { color: var(--gold); letter-spacing: 0.3em; font-size: 0.8rem; margin-bottom: 20px; }
+h1 { font-size: 4rem; margin-bottom: 40px; line-height: 1.1; }
+
+/* --- 2. Story --- */
+.sec-story { background-color: var(--emerald-bg); border-top: 1px solid rgba(201, 160, 99, 0.2); }
+
+/* --- 3. Detail (曇りガラス) --- */
+.sec-detail {
+    background-image: url('../imags/Gemini_Generated_Image_back_png.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+.sec-detail .container {
+    background-color: rgba(255, 255, 255, 0.82); 
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: var(--sub-color);
+}
+.sec-detail .section-title { color: var(--sub-color); }
+.product-info { display: flex; justify-content: space-around; gap: 40px; margin-top: 40px; }
+.info-item h3 { color: var(--main-color); margin-bottom: 10px; font-weight: 500; }
+
+/* --- 4. Buy (左ボルドー画像・クリア・余白調整) --- */
+.sec-buy {
+    background-image: url('../imags/Gemini_Generated_Image_half_png.png');
+    background-size: cover; background-position: center; background-attachment: fixed;
+    text-align: left;
+    padding: 120px 0;
+}
+
+.buy-container { display: flex; width: 90%;  margin: 0 auto; z-index: 5; }
+.buy-text { flex: 1.2; padding-right: 50px; } /* テキスト領域を少し広めに */
+.buy-spacer { flex: 0.8; }
+
+.buy-text .section-title { text-align: left; color: var(--gold); margin-bottom: 40px; }
+
+/* 商品詳細（スペック）部分の余白 */
+.product-spec {
+    margin-bottom: 45px;
+}
+.spec-name {
+    font-size: 1.3rem; color: var(--gold); margin-bottom: 15px;
+    border-bottom: 1px solid rgba(201, 160, 99, 0.3);
+    display: inline-block; padding-bottom: 5px;
+}
+.spec-description {
+    font-size: 0.95rem; line-height: 1.8; margin-bottom: 30px;
+    color: #f8f8f8; text-shadow: 1px 1px 10px rgba(0,0,0,0.5);
+}
+.spec-list {
+    list-style: none; font-size: 0.85rem; border-left: 2px solid var(--gold);
+    padding-left: 20px; text-shadow: 1px 1px 10px rgba(0,0,0,0.5);
+}
+.spec-list li { margin-bottom: 8px; color: #FDF9F3; }
+.spec-list li span { color: var(--gold); font-weight: 500; margin-right: 12px; }
+
+/* 価格エリアの余白 */
+.price-box { margin-bottom: 35px; }
+.price-value { 
+    font-family: 'Montserrat', sans-serif; font-size: 5.5rem; 
+    color: var(--gold); line-height: 1; display: inline-block;
+}
+.tax { color: var(--accent-color); font-weight: 500; display: inline-block; margin-left: 10px; }
+
+.buy-message { margin-bottom: 35px; color: #f8f8f8; }
+
+.btn-order {
+    display: inline-block; padding: 18px 60px; border: 1px solid var(--gold);
+    color: var(--gold); text-decoration: none; transition: 0.5s;
+    background: rgba(201, 160, 99, 0.05);
+}
+.btn-order:hover { background: var(--gold); color: var(--white); letter-spacing: 0.2em; }
+
+/* --- 5. Contact (清潔感のある白ベース) --- */
+.sec-contact {
+    background-color: var(--white);
+    color: var(--sub-color); padding: 120px 0; min-height: auto;
+}
+.sec-contact .section-title { color: var(--sub-color); }
+.contact-form {
+    max-width: 650px; margin: 0 auto; padding: 60px 50px;
+    background-color: rgba(255, 255, 255, 1); /* 背景をクリアな白に */
+    border: 1px solid rgba(201, 160, 99, 0.15);
+    box-shadow: 0 15px 50px rgba(104, 14, 44, 0.08); /* 柔らかなボルドーの影 */
+}
+.form-group { margin-bottom: 25px; }
+.contact-form input, .contact-form textarea {
+    width: 100%; padding: 18px; border-radius: 2px;
+    background-color: var(--contact-form-bg);
+    border: 1px solid rgba(104, 14, 44, 0.08);
+    color: var(--sub-color); font-family: 'Noto Sans JP', sans-serif; transition: 0.4s;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+    border-color: var(--gold); background-color: #fff; outline: none;
+    box-shadow: 0 0 10px rgba(201, 160, 99, 0.1);
+}
+.btn-submit {
+    width: 100%; max-width: 300px; padding: 20px;
+    background-color: var(--main-color); border: 1px solid var(--main-color);
+    color: var(--gold); font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.3em; cursor: pointer; transition: 0.5s;
+}
+.btn-submit:hover { background: #fff; color: var(--main-color); border-color: var(--gold); }
+
+/* --- 6. Footer --- */
+.footer-info {
+    background-color: var(--footer-bg); padding: 80px 20px 40px; text-align: center;
+}
+.footer-container { max-width: 1000px; margin: 0 auto; }
+.footer-logo { font-size: 1.5rem; color: var(--gold); margin-bottom: 30px; }
+.footer-details p { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+.copyright { margin-top: 50px; font-size: 0.7rem; color: rgba(255,255,255,0.2); }
+
+/* --- Animation --- */
+.js-item-fade { opacity: 0; transform: translateY(40px); transition: 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.js-item-fade.is-active { opacity: 1; transform: translateY(0); }
+
+/* --- Mobile --- */
+@media (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+    .sec-hero, .sec-detail, .sec-buy { background-attachment: scroll; }
+    .product-info { flex-direction: column; }
+    .buy-container { flex-direction: column; text-align: center; padding: 60px 20px; }
+    .buy-text { padding-right: 0; }
+    .buy-text .section-title { text-align: center; }
+    .price-value { font-size: 3.5rem; }
+    .buy-spacer { display: none; }
+    .spec-list { border-left: none; border-top: 1px solid var(--gold); padding-left: 0; padding-top: 15px; display: inline-block; text-align: left; }
+    .contact-form { padding: 40px 20px; width: 95%; }
+}
